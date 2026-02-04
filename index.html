@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shubhi ❤️ Aditya</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(15px);
+  padding: 45px;
+  border-radius: 35px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+  max-width: 90%;
+}
+
+h1 {
+  font-size: 38px;
+  color: #ff4d6d;
+}
+
+h2, p {
+  color: #555;
+}
+
+.counter {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #ff4d6d;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  margin: 15px;
+  transition: 0.3s ease;
+}
+
+#yes {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: white;
+  box-shadow: 0 15px 30px rgba(255,77,109,0.4);
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background: #999;
+  color: white;
+  position: absolute;
+}
+
+#popup {
+  display: none;
+  background: white;
+  color: #ff4d6d;
+  padding: 35px;
+  border-radius: 30px;
+  font-size: 22px;
+  margin-top: 20px;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+.heart, .confetti {
+  position: absolute;
+  animation: float 6s linear infinite;
+}
+
+.heart {
+  font-size: 28px;
+}
+
+.confetti {
+  width: 10px;
+  height: 10px;
+  background: red;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: gold;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(15); opacity: 0; }
+}
+
+footer {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Hey Shubhi 💕</h1>
+  <h2>Aditya has one important question 😳</h2>
+  <p>Will you be my Valentine… forever? 💖</p>
+
+  <button id="yes" onclick="yesClicked()">YES 💘</button>
+  <button id="no" onmouseover="moveNo()">NO 🙈</button>
+
+  <div class="counter" id="counter">
+    She tried to say NO: 0 / 7 times 😆
+  </div>
+
+  <div id="popup">
+    💖 SHE SAID YES 💖  
+    <br><br>
+    Shubhi ❤️ Aditya  
+    <br>
+    Forever & Always 💍✨
+  </div>
+
+  <footer>Made with ❤️ by Aditya</footer>
+</div>
+
+<audio id="loveSong">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_48f5b78f36.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let noCount = 0;
+
+function moveNo() {
+  if (noCount < 7) {
+    noCount++;
+    document.getElementById("counter").innerHTML =
+      `She tried to say NO: ${noCount} / 7 times 😆`;
+
+    let noBtn = document.getElementById("no");
+    noBtn.style.top = Math.random() * 80 + "vh";
+    noBtn.style.left = Math.random() * 80 + "vw";
+  }
+}
+
+function yesClicked() {
+  document.getElementById("popup").style.display = "block";
+  document.getElementById("loveSong").play();
+  launchCelebration();
+}
+
+function launchCelebration() {
+  for (let i = 0; i < 60; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  for (let i = 0; i < 40; i++) {
+    let confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.background =
+      `hsl(${Math.random() * 360}, 100%, 70%)`;
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 6000);
+  }
+
+  for (let i = 0; i < 10; i++) {
+    let firework = document.createElement("div");
+    firework.className = "firework";
+    firework.style.left = Math.random() * 100 + "vw";
+    firework.style.top = Math.random() * 60 + "vh";
+    document.body.appendChild(firework);
+    setTimeout(() => firework.remove(), 1000);
+  }
+}
+</script>
+
+</body>
+</html>
